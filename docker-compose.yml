@@ -1,0 +1,12 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --host 0.0.0.0
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./volumes:/mlflow

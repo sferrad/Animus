@@ -4,11 +4,15 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, f1_score
 import mlflow
 import mlflow.sklearn
+import argparse
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--n-trees", type=int, default=100)
+args = parser.parse_args()
 mlflow.set_tracking_uri("http://localhost:5000") 
 mlflow.set_experiment("iris-classification")
 
-n_trees = 100
+n_trees = args.n_trees
 
 X, y = load_iris(return_X_y=True)
 

@@ -1,6 +1,6 @@
 services:
   mlflow:
-    image: ghcr.io/mlflow/mlflow:latest
+    image: ghcr.io/mlflow/mlflow:v3.18.2
     command: >
       mlflow server
       --backend-store-uri sqlite:////mlflow/mlflow.db

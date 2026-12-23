@@ -1,0 +1,35 @@
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score, f1_score
+import mlflow
+import mlflow.sklearn
+
+mlflow.set_tracking_uri("http://localhost:5000") 
+mlflow.set_experiment("iris-classification")
+
+n_trees = 100
+
+X, y = load_iris(return_X_y=True)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0
+)
+
+clf = RandomForestClassifier(n_estimators=n_trees, random_state=0)
+clf.fit(X_train, y_train)
+
+y_pred = clf.predict(X_test)
+
+acc = accuracy_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred, average="macro")
+
+print("accuracy :", acc)
+print("f1 :", f1)
+
+
+with mlflow.start_run():
+    mlflow.log_param("n_estimators", n_trees)
+    mlflow.log_metric("f1", f1)
+    mlflow.log_metric("accuracy", acc)
+    mlflow.sklearn.log_model(clf, name="iris-model", skops_trusted_types=["sklearn.tree._tree.Tree"])

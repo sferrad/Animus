@@ -3,7 +3,7 @@ COMPOSE := docker compose
 .PHONY: up down logs ps clean fclean re
 
 up:
-	$(COMPOSE) up -d
+	$(COMPOSE) up -d --build
 
 down:
 	$(COMPOSE) down

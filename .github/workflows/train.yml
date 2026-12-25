@@ -18,7 +18,7 @@ jobs:
           python-version: "3.10"
       - run: pip install -r requirements.txt
       - name : runTrain
-        run: python train.py --min-f1 0.9
+        run: python train.py --n-trees 1 --min-f1 0.96
         env:
           MLFLOW_TRACKING_URI: sqlite:///mlflow.db
         

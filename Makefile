@@ -8,6 +8,8 @@ up:
 down:
 	$(COMPOSE) down
 
+restart: down up
+
 logs:
 	$(COMPOSE) logs -f
 

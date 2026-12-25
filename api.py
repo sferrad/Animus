@@ -2,16 +2,18 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import mlflow
 import mlflow.sklearn
+import os
 
+tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")
 app = FastAPI()
 
-mlflow.set_tracking_uri("http://localhost:5000")
+mlflow.set_tracking_uri(tracking_uri)
 modele = mlflow.sklearn.load_model("models:/iris-classifier@champion")
 
 
 @app.get("/health")
 def health():
-    return {"statuts": "ok"}
+    return {"status": "ok"}
 
 class Iris(BaseModel):
     sepal_length: float

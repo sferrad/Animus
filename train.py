@@ -5,14 +5,21 @@ from sklearn.metrics import accuracy_score, f1_score
 import mlflow
 import mlflow.sklearn
 import argparse
+import sys
+import os
+
+tracking_uri = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--n-trees", type=int, default=100)
+parser.add_argument("--min-f1", type=float, default=0.9)
 args = parser.parse_args()
-mlflow.set_tracking_uri("http://localhost:5000") 
+mlflow.set_tracking_uri(tracking_uri)
 mlflow.set_experiment("iris-classification")
 
 n_trees = args.n_trees
+min_f1 = args.min_f1
 
 X, y = load_iris(return_X_y=True)
 
@@ -37,3 +44,7 @@ with mlflow.start_run():
     mlflow.log_metric("f1", f1)
     mlflow.log_metric("accuracy", acc)
     mlflow.sklearn.log_model(clf, name="iris-model", skops_trusted_types=["sklearn.tree._tree.Tree"])
+
+if f1 < min_f1:
+    print("Wrong model f1 < ", min_f1)
+    sys.exit(1)
